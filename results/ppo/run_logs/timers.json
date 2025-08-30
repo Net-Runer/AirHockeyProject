@@ -1,0 +1,47 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1750258029",
+        "python_version": "3.9.0 (tags/v3.9.0:9cf6752, Oct  5 2020, 15:34:40) [MSC v.1927 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\zgonn\\Desktop\\Work2\\3D-AirHockey\\venv\\Scripts\\mlagents-learn config/param.yaml --force",
+        "mlagents_version": "0.30.0",
+        "mlagents_envs_version": "0.30.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.7.1+cpu",
+        "numpy_version": "1.21.2",
+        "end_time_seconds": "1750258036"
+    },
+    "total": 7.364310300000001,
+    "count": 1,
+    "self": 0.005231900000001843,
+    "children": {
+        "run_training.setup": {
+            "total": 0.08404109999999987,
+            "count": 1,
+            "self": 0.08404109999999987
+        },
+        "TrainerController.start_learning": {
+            "total": 7.275037299999999,
+            "count": 1,
+            "self": 0.00038449999999912166,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 7.274638599999999,
+                    "count": 1,
+                    "self": 7.274638599999999
+                },
+                "trainer_threads": {
+                    "total": 1.300000000981072e-06,
+                    "count": 1,
+                    "self": 1.300000000981072e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 1.2899999999760325e-05,
+                    "count": 1,
+                    "self": 1.2899999999760325e-05
+                }
+            }
+        }
+    }
+}
