@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.MLAgents.Policies;
+using Unity.Barracuda;
 
 public class UpdateScore : MonoBehaviour
 {

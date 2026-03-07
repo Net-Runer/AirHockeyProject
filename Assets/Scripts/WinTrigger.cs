@@ -19,9 +19,7 @@ public class WinTrigger : MonoBehaviour
     public static int scored = 0;
     public int scoredToFeed;
     public bool saw = false;
-    [SerializeField] private NNModel modelEasy;
-    [SerializeField] private NNModel modelMedium;
-    [SerializeField] private NNModel modelHard;
+    [SerializeField] public List<NNModel> Models = new List<NNModel>();
     private BehaviorParameters bp;
     private int score_dif;
     private Move_P2 mv;
@@ -31,7 +29,6 @@ public class WinTrigger : MonoBehaviour
         Time.timeScale = 1f;
         Time.fixedDeltaTime = 0.02f;
         Application.targetFrameRate = 60;
-
     }
     
     // Start is called before the first frame update
@@ -40,6 +37,7 @@ public class WinTrigger : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         bp = P2.GetComponent<BehaviorParameters>();
         mv = P2.GetComponent<Move_P2>();
+        bp.Model = Models[Random.Range(7, 9) - 1];
     }
 
     void Update()
@@ -58,6 +56,7 @@ public class WinTrigger : MonoBehaviour
         if (!saw)
             scored = 0;
 
+        /* Previous version
         if (score_dif >= tick_dif)
         {
             bp.Model = modelHard;
@@ -79,6 +78,7 @@ public class WinTrigger : MonoBehaviour
             mv.latency = 0f;
             mv.precision_noise = 1f;
         }
+        */
             
     }
 
@@ -108,8 +108,26 @@ public class WinTrigger : MonoBehaviour
             }
             if (ScoreP1 == scoreToWin || ScoreP2 == scoreToWin)
                 saw = saw;
+            
+
+            score_dif = ScoreP1 - ScoreP2;
+
+            if (score_dif <= 3 && score_dif >= -3)
+            {
+                if (score_dif == 0)
+                {
+                    bp.Model = Models[Random.Range(7, 9) - 1];
+                }
+
+                else if (score_dif != 0)
+                {
+                    bp.Model = Models[Random.Range(7 + 2 * score_dif, 9 + 2 * score_dif) - 1];
+                }
+            }
+
             reset();
         }
 
+        
     }
 }
