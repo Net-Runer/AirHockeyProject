@@ -4,6 +4,12 @@ using UnityEngine;
 using Unity.MLAgents.Policies;
 using Unity.Barracuda;
 
+[System.Serializable]
+public class ModelGroup
+{
+    public List<NNModel> models = new List<NNModel>();
+}
+
 public class WinTrigger : MonoBehaviour
 {
     public int tick_dif;
@@ -19,7 +25,7 @@ public class WinTrigger : MonoBehaviour
     public static int scored = 0;
     public int scoredToFeed;
     public bool saw = false;
-    [SerializeField] public List<NNModel> Models = new List<NNModel>();
+    [SerializeField] public List<ModelGroup> Models = new List<ModelGroup>();
     private BehaviorParameters bp;
     private int score_dif;
     private Move_P2 mv;
@@ -30,14 +36,14 @@ public class WinTrigger : MonoBehaviour
         Time.fixedDeltaTime = 0.02f;
         Application.targetFrameRate = 60;
     }
-    
+
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         bp = P2.GetComponent<BehaviorParameters>();
         mv = P2.GetComponent<Move_P2>();
-        bp.Model = Models[Random.Range(7, 9) - 1];
+        bp.Model = Models[3].models[Random.Range(0, 2)];
     }
 
     void Update()
@@ -79,7 +85,7 @@ public class WinTrigger : MonoBehaviour
             mv.precision_noise = 1f;
         }
         */
-            
+
     }
 
     public void reset()
@@ -108,26 +114,26 @@ public class WinTrigger : MonoBehaviour
             }
             if (ScoreP1 == scoreToWin || ScoreP2 == scoreToWin)
                 saw = saw;
-            
+
 
             score_dif = ScoreP1 - ScoreP2;
 
-            if (score_dif <= 3 && score_dif >= -3)
+            if (score_dif <= 6 && score_dif >= -6)
             {
                 if (score_dif == 0)
                 {
-                    bp.Model = Models[Random.Range(7, 9) - 1];
+                    bp.Model = Models[3].models[Random.Range(0,2)];
                 }
 
-                else if (score_dif != 0)
+                else if (score_dif != 0 && score_dif % 2 == 0)
                 {
-                    bp.Model = Models[Random.Range(7 + 2 * score_dif, 9 + 2 * score_dif) - 1];
+                    bp.Model = Models[3 + score_dif/2].models[Random.Range(0, 2)];
                 }
             }
 
             reset();
         }
 
-        
+
     }
 }
