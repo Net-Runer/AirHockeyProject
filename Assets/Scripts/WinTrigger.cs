@@ -4,11 +4,7 @@ using UnityEngine;
 using Unity.MLAgents.Policies;
 using Unity.Barracuda;
 
-[System.Serializable]
-public class ModelGroup
-{
-    public List<NNModel> models = new List<NNModel>();
-}
+
 
 public class WinTrigger : MonoBehaviour
 {
@@ -29,6 +25,8 @@ public class WinTrigger : MonoBehaviour
     private BehaviorParameters bp;
     private int score_dif;
     private Move_P2 mv;
+    public int current = 3;
+    public int a = 0;
 
     void Awake()
     {
@@ -43,7 +41,7 @@ public class WinTrigger : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         bp = P2.GetComponent<BehaviorParameters>();
         mv = P2.GetComponent<Move_P2>();
-        bp.Model = Models[3].models[Random.Range(0, 2)];
+        bp.Model = Models[current].models[Random.Range(0, 2)];
     }
 
     void Update()
@@ -115,9 +113,7 @@ public class WinTrigger : MonoBehaviour
             if (ScoreP1 == scoreToWin || ScoreP2 == scoreToWin)
                 saw = saw;
 
-
-            score_dif = ScoreP1 - ScoreP2;
-
+            /*
             if (score_dif <= 6 && score_dif >= -6)
             {
                 if (score_dif == 0)
@@ -130,6 +126,7 @@ public class WinTrigger : MonoBehaviour
                     bp.Model = Models[3 + score_dif/2].models[Random.Range(0, 2)];
                 }
             }
+            */
 
             reset();
         }

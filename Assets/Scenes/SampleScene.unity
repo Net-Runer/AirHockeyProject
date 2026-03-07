@@ -4828,6 +4828,8 @@ MonoBehaviour:
   - models:
     - {fileID: 5022602860645237092, guid: 079e1afd00df6c245841934a402dc62e, type: 3}
     - {fileID: 5022602860645237092, guid: 56697ae3cb073ff4d81c09941679fa88, type: 3}
+  current: 3
+  a: 0
 --- !u!65 &1094396076
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5019,6 +5021,7 @@ GameObject:
   - component: {fileID: 1155117730}
   - component: {fileID: 1155117729}
   - component: {fileID: 1155117733}
+  - component: {fileID: 1155117744}
   - component: {fileID: 1155117734}
   - component: {fileID: 1155117735}
   - component: {fileID: 1155117736}
@@ -5478,6 +5481,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DecisionPeriod: 5
   TakeActionsBetweenDecisions: 1
+--- !u!114 &1155117744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155117727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f0f53a3478f5174688d118e77ab3353, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bp: {fileID: 1155117741}
+  Models:
+  - models:
+    - {fileID: 5022602860645237092, guid: 18eb75314f9eb5448ae40408d2740e69, type: 3}
+    - {fileID: 5022602860645237092, guid: d7ebadd3fb55a804badba3aeca533bed, type: 3}
+  - models:
+    - {fileID: 5022602860645237092, guid: 3d252bd019e0a2c45bf3e16f8dd3e705, type: 3}
+    - {fileID: 5022602860645237092, guid: c63c6e9413c23c74eb2227ee5fc690de, type: 3}
+  - models:
+    - {fileID: 5022602860645237092, guid: 2c685f08bbe41914d974a2e4170f1725, type: 3}
+    - {fileID: 5022602860645237092, guid: a2362d08bab71234bbd034a94cef143a, type: 3}
+  - models:
+    - {fileID: 5022602860645237092, guid: 10201bb486f025343aaa0ddd9df1c770, type: 3}
+    - {fileID: 5022602860645237092, guid: efbf944b5bc577548a5d87c5585f9fb5, type: 3}
+  - models:
+    - {fileID: 5022602860645237092, guid: 108c8393c87bf4b41a03b67195b047bd, type: 3}
+    - {fileID: 5022602860645237092, guid: 49956053d565af94fa55549645915d25, type: 3}
+  - models:
+    - {fileID: 5022602860645237092, guid: eba44fccb0653a542b0d513f8d2d7115, type: 3}
+    - {fileID: 5022602860645237092, guid: 4e146161c2b960d4ba506f2edc2b698f, type: 3}
+  - models:
+    - {fileID: 5022602860645237092, guid: 079e1afd00df6c245841934a402dc62e, type: 3}
+    - {fileID: 5022602860645237092, guid: 56697ae3cb073ff4d81c09941679fa88, type: 3}
+  curr: 3
 --- !u!1 &1183518804
 GameObject:
   m_ObjectHideFlags: 0
@@ -18715,6 +18754,8 @@ MonoBehaviour:
   - models:
     - {fileID: 5022602860645237092, guid: 079e1afd00df6c245841934a402dc62e, type: 3}
     - {fileID: 5022602860645237092, guid: 56697ae3cb073ff4d81c09941679fa88, type: 3}
+  current: 3
+  a: 0
 --- !u!65 &1957596546
 BoxCollider:
   m_ObjectHideFlags: 0
