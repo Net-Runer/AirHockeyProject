@@ -23,10 +23,41 @@ public class AIDifficultyManager : MonoBehaviour
     private int RlastScoreP1 = 0;
     private int RlastScoreP2 = 0;
 
+    public GameObject P1;
+    public GameObject P2;
+    public Collider puck;
+
+    float nextSwitchTime = 0f;
+    float switchDelay = 1f;
+
     void Update()
     {
         int scoreP1 = WinTrigger.ScoreP1;
         int scoreP2 = WinTrigger.ScoreP2;
+
+        if (Time.time >= nextSwitchTime)
+        {
+            if (Input.GetKey(KeyCode.RightArrow))
+            {
+                if (curr < 6)
+                {
+                    curr++;
+                    bp.Model = Models[curr].models[Random.Range(0, 2)];
+                    nextSwitchTime = Time.time + switchDelay;
+                }
+            }
+
+            if (Input.GetKey(KeyCode.LeftArrow))
+            {
+                if (curr > 0)
+                {
+                    curr--;
+                    bp.Model = Models[curr].models[Random.Range(0, 2)];
+                    nextSwitchTime = Time.time + switchDelay;
+                }
+            }
+        }
+
 
         if (scoreP1 != lastScoreP1 || scoreP2 != lastScoreP2)
         {

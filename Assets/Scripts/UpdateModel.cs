@@ -11,12 +11,14 @@ public class UpdateModel : MonoBehaviour
     public GameObject P2;
     string a = "";
     private BehaviorParameters bp;
+    private AIDifficultyManager lvl; 
 
     // Start is called before the first frame update
     void Start()
     {
         text = GetComponent<Text>();
         bp = P2.GetComponent<BehaviorParameters>();
+        lvl = P2.GetComponent<AIDifficultyManager>();
         a = "Model : " + bp.Model;
     }
 
@@ -25,8 +27,9 @@ public class UpdateModel : MonoBehaviour
     {
         if (this.name == "Model")
         {
-            a = "Model : " + bp.Model;
-            text.text = a[..16];
+            a = "Level : " + (lvl.curr+1) +
+                "\nModel : " + bp.Model; 
+            text.text = a[..33];
         }
     }
 }
